@@ -1,0 +1,51 @@
+.imprint {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 32px 20px;
+    color: #f4f6ff;
+    line-height: 1.65;
+}
+
+.imprint__title {
+    color: #ffde00;
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    text-align: center;
+    margin-bottom: 28px;
+    letter-spacing: 0.5px;
+}
+
+.imprint__block {
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 222, 0, 0.28);
+    border-left: 4px solid #ffde00;
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+}
+
+.imprint__subtitle {
+    color: #ffde00;
+    font-size: 1.15rem;
+    margin: 0 0 8px 0;
+}
+
+.imprint__text {
+    color: #e6e9ff;
+    font-size: 0.98rem;
+    margin: 0;
+    overflow-wrap: break-word;
+}
+
+.imprint__link {
+    color: #ffde00;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.imprint__link:hover,
+.imprint__link:focus-visible {
+    color: #ffffff;
+    opacity: 0.9;
+}
