@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    
+    <linearGradient id="redGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff5e5e" />
+      <stop offset="50%" stop-color="#ee3124" />
+      <stop offset="100%" stop-color="#c91810" />
+    </linearGradient>
+
+    <linearGradient id="whiteGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="70%" stop-color="#eef2f5" />
+      <stop offset="100%" stop-color="#cfd8dc" />
+    </linearGradient>
+
+    <radialGradient id="highlight" cx="35%" cy="30%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.7" />
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+
+    
+    <clipPath id="ballClip">
+      <circle cx="50" cy="50" r="46" />
+    </clipPath>
+  </defs>
+
+  
+  <g clip-path="url(#ballClip)">
+    
+    <rect x="0" y="0" width="100" height="50" fill="url(#redGrad)" />
+    
+    
+    <rect x="0" y="50" width="100" height="50" fill="url(#whiteGrad)" />
+    
+    
+    <rect x="0" y="43" width="100" height="14" fill="#222429" />
+    
+    
+    <circle cx="50" cy="50" r="46" fill="url(#highlight)" />
+  </g>
+
+  
+  <circle cx="50" cy="50" r="46" fill="none" stroke="#222429" stroke-width="5" />
+
+  
+  <circle cx="50" cy="50" r="16" fill="#222429" />
+  
+  
+  <circle cx="50" cy="50" r="11" fill="#ffffff" stroke="#cfd8dc" stroke-width="1" />
+  
+  
+  <circle cx="50" cy="50" r="6.5" fill="url(#whiteGrad)" stroke="#b0bec5" stroke-width="1" />
+</svg>

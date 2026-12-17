@@ -1,0 +1,17 @@
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 4rem;
+    background-color: #FFCB12;
+    width: 100%;
+}
+
+h1 {
+    font-family: 'Freckle Face';
+    letter-spacing: 0.1rem;
+    color: #1F40AF;
+}
