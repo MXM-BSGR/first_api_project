@@ -1,0 +1,75 @@
+    /* ============================================================== */
+    /* VARIABLES */
+    /* ============================================================== */
+
+    :root {
+        /* #region   COLORS  */
+        /* #region  TYPE COLORS   */
+
+        /* Obere Reihe */
+        --type-fairy: rgba(238, 153, 238, 1);
+        /* #EE99EE - Fee */
+        --type-psychic: rgba(248, 88, 136, 1);
+        /* #F85888 - Psycho */
+        --type-fighting: rgba(192, 48, 40, 1);
+        /* #C03028 - Kampf */
+        --type-rock: rgba(184, 160, 56, 1);
+        /* #B8A038 - Gestein */
+        --type-fire: rgba(240, 128, 48, 1);
+        /* #F08030 - Feuer */
+        --type-steel: rgba(90, 142, 161, 1);
+        /* #5A8EA1 - Stahl */
+
+        /* Mittlere Reihe */
+        --type-water: rgba(80, 144, 214, 1);
+        /* #5090D6 - Wasser */
+        --type-flying: rgba(146, 169, 222, 1);
+        /* #92A9DE - Flug */
+        --type-ghost: rgba(82, 105, 172, 1);
+        /* #5269AC - Geist */
+        --type-grass: rgba(99, 187, 91, 1);
+        /* #63BB5B - Pflanze */
+        --type-bug: rgba(144, 193, 44, 1);
+        /* #90C12C - Käfer */
+        --type-ground: rgba(217, 119, 70, 1);
+        /* #D97746 - Boden */
+
+        /* Untere Reihe */
+        --type-ice: rgba(116, 206, 192, 1);
+        /* #74CEC0 - Eis */
+        --type-dark: rgba(90, 83, 102, 1);
+        /* #5A5366 - Unlicht */
+        --type-dragon: rgba(10, 109, 196, 1);
+        /* #0A6DC4 - Drache */
+        --type-normal: rgba(144, 153, 161, 1);
+        /* #9099A1 - Normal */
+        --type-electric: rgba(243, 210, 59, 1);
+        /* #F3D23B - Elektro */
+        --type-poison: rgba(171, 106, 200, 1);
+        /* #AB6AC8 - Gift */
+
+
+        /* #endregion */
+        /* ------------------------------------------------------------- */
+
+
+        /* #endregion */
+        /* ------------------------------------------------------------- */
+
+        /* #region   FONTS  */
+
+
+        /* #endregion */
+        /* ------------------------------------------------------------- */
+
+    }
+
+    /* ============================================================== */
+
+
+
+
+    /* #region  BLANCO   */
+
+    /* #endregion */
+    /* ------------------------------------------------------------- */

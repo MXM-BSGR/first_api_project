@@ -1,5 +1,9 @@
 let data;
 
+function init() {
+    renderCards();
+}
+
 
 
 async function getData() {
@@ -16,10 +20,20 @@ async function renderCards() {
 
     data = getData();
     console.log(await data);
+    // console.log(data.sprites.front_default);
 
     CARD_WRAPPER_REF.innerHTML = getSmallCardTemplate(1, data);
+    getLengthOfDatabank(data);
+}
+
+
+function getLengthOfDatabank(data) {
+    let dataLength = Object.keys(data).length;
+    console.log(dataLength);
+}
+// getData();
+// console.log(data);
+function selectTypeImage() {
 
 }
-getData();
-// console.log(data);
 
