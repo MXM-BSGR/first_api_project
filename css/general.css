@@ -15,8 +15,8 @@ body {
     align-items: center;
     /* background-color: rgb(53, 20, 84); */
     background-color: #0f2058;
-    width: 100vw;
-    height: 100dvh;
+
+
 }
 
 main {
@@ -26,5 +26,6 @@ main {
     width: 100%;
     height: 100%;
     gap: 1rem;
-    margin-top: 10rem;
+    margin-top: 5rem;
+
 }

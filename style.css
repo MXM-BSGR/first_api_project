@@ -1,5 +1,8 @@
 .SmallCardWrapper {
+    display: flex;
+    flex-direction: column;
     width: 100%;
-    height: 61, 8%;
+
     padding: 1rem;
+    gap: 1rem;
 }

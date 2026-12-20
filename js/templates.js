@@ -6,11 +6,11 @@ function getSmallCardTemplate(pokemon) {
     return html`
             <div id='pokemonCard_${pokemon.id}' class="SmallCard">
             <img class="SmallCardImage" src="${pokemon.image}" alt="">
-            <div id='pokemonCard_${pokemon.id}' class="SmallCardData">
-                <h3 id='pokemonCard_${pokemon.id}' class="SmallCardName">${pokemon.name} #${pokemon.id}</h3>
-                <table id='pokemonCard_${pokemon.id}' class="SmallCardProperties">
-                    <tr id='pokemonCard_${pokemon.id}' class="SmallCardInfoRow">
-                        <th id='pokemonCard_${pokemon.id}' class="SmallCardTypeHeading">TYPE</th >
+            <div id='pokemonCard_${pokemon.id}_DATA' class="SmallCardData">
+                <h3 id='smallPokemonCard_${pokemon.id}_Name' class="SmallCardName">#${pokemon.id} ${pokemon.name.toUpperCase()} </h3>
+                <table id='smallpokemonCard_${pokemon.id}_Properties' class="SmallCardProperties">
+                    <tr id='smallPokemonCard_${pokemon.id}_Info' class="SmallCardInfoRow">
+                        <th id='smallPokemonCard_${pokemon.id}_Types' class="SmallCardTypeHeading">TYPE</th >
 
                     </tr >
                 </table >
@@ -18,6 +18,10 @@ function getSmallCardTemplate(pokemon) {
         </div > `
 }
 
+function getTypeOfPokemonTemplate(pokemon, amount, index) {
+    return html`
+            <td id='smallPokemonCard_${index}_Type_${amount}' class="SmallCardTypeInfo">${pokemon.types[index].type.name}</td>
+    `
+}
+
 // <!-- <div id='pokemonCard_${i}' class="SmallCardImage"></div> -->
-// <td id='pokemonCard_${i}' class="SmallCardTypeInfo">${data.types[0].type.name}</td>
-// <td id='pokemonCard_${i}' class="SmallCardTypeInfo">${data.types[1].type.name}</td>

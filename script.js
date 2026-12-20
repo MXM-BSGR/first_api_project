@@ -3,13 +3,41 @@
 // 1. Beim Start einmalig aus dem localStorage laden (oder leeres Array)
 let allPokemonsRefs = JSON.parse(localStorage.getItem('allPokemon')) || [];
 let filteredData = JSON.parse(localStorage.getItem('loadedPokemonData')) || [];
+let offset = 0;
 
 function choosePath() {
-    if (allPokemonsRefs == []) {
-        loadPokemon(0);
+    if (allPokemonsRefs.length == 0) {
+        return offset;
     } else {
-
+        offset = allPokemonsRefs.length;
+        return offset;
     }
+}
+
+async function init() {
+    await loadPokemon(choosePath());
+    await getDataOfPokemon();
+    renderCards();
+}
+
+async function loadMore() {
+    await loadPokemon(offset);
+    await addNewLoadedPokemon(offset);
+    addNewLoadedPokemonCards(offset)
+    // offset = allPokemonsRefs.length;
+    // renderCards();
+}
+
+async function addNewLoadedPokemon(offset) {
+    for (let amountOfLoadedPokemon = offset - 1; amountOfLoadedPokemon < Object.keys(allPokemonsRefs).length; amountOfLoadedPokemon++) {
+        const RESPONSE = await fetch(`https://pokeapi.co/api/v2/pokemon/${amountOfLoadedPokemon + 1}/`);
+        // console.log(await data.json());
+        DATA = await RESPONSE.json();
+        filteredData.push({ "id": DATA.id, "name": DATA.name, "image": DATA.sprites.front_default, "types": DATA.types, "weight": DATA.weight, "height": DATA.height });
+        // filteredData.push([DATA.id, DATA.name, DATA.sprites.front_default, DATA.types, DATA.weight, DATA.height, DATA.order]);
+        // console.log(DATA.id, DATA.name, DATA.sprites.front_default, DATA.types, DATA.weight, DATA.height);
+    }
+    localStorage.setItem('loadedPokemonData', JSON.stringify(filteredData));
 }
 
 async function loadPokemon(offset, limit = 20) {
@@ -26,31 +54,62 @@ async function loadPokemon(offset, limit = 20) {
     return REFS.results;
 }
 
-async function getDataOfPokemon(id) {
-    const RESPONSE = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}/`);
-    // console.log(await data.json());
-    DATA = await RESPONSE.json();
-    filteredData.push({ "id": DATA.id, "name": DATA.name, "image": DATA.sprites.front_default, "type": DATA.types, "weight": DATA.weight, "height": DATA.height });
-    // filteredData.push([DATA.id, DATA.name, DATA.sprites.front_default, DATA.types, DATA.weight, DATA.height, DATA.order]);
-    // console.log(DATA.id, DATA.name, DATA.sprites.front_default, DATA.types, DATA.weight, DATA.height);
+async function getDataOfPokemon() {
+
+    for (let amountOfLoadedPokemon = 0; amountOfLoadedPokemon < Object.keys(allPokemonsRefs).length; amountOfLoadedPokemon++) {
+        const RESPONSE = await fetch(`https://pokeapi.co/api/v2/pokemon/${amountOfLoadedPokemon + 1}/`);
+        // console.log(await data.json());
+        DATA = await RESPONSE.json();
+        filteredData.push({ "id": DATA.id, "name": DATA.name, "image": DATA.sprites.front_default, "types": DATA.types, "weight": DATA.weight, "height": DATA.height });
+        // filteredData.push([DATA.id, DATA.name, DATA.sprites.front_default, DATA.types, DATA.weight, DATA.height, DATA.order]);
+        // console.log(DATA.id, DATA.name, DATA.sprites.front_default, DATA.types, DATA.weight, DATA.height);
+    }
     localStorage.setItem('loadedPokemonData', JSON.stringify(filteredData));
 
     // localStorage.setItem("loadedPokemonData", JSON.stringify(DATA.results))
     // return data;
 }
 
-async function renderCards() {
+function renderCards() {
     const CARD_WRAPPER_REF = document.getElementById("idSmallCardWrapper");
-    filteredData.forEach(element => {
+
+    filteredData.forEach((element, index) => {
         CARD_WRAPPER_REF.innerHTML += getSmallCardTemplate(element);
+        renderTypeInfo(element, index);
         // console.log(element);
     });
+    offset = allPokemonsRefs.length;
     // data = getData();
     // console.log(await data);
     // console.log(data.sprites.front_default);
 
 
     // getLengthOfDatabank(data);
+}
+
+function addNewLoadedPokemonCards(offset) {
+    const CARD_WRAPPER_REF = document.getElementById("idSmallCardWrapper");
+
+    for (let amountOfLoadedPokemon = offset - 1; amountOfLoadedPokemon < Object.keys(filteredData).length; amountOfLoadedPokemon++) {
+        CARD_WRAPPER_REF.innerHTML += getSmallCardTemplate(filteredData[amountOfLoadedPokemon]);
+        renderTypeInfo(filteredData[amountOfLoadedPokemon], amountOfLoadedPokemon);
+        // console.log(element);
+    };
+    offset = allPokemonsRefs.length;
+}
+
+function renderTypeInfo(element, index) {
+    const TYPE_INFO_REF = document.getElementById(`smallPokemonCard_${element.id}_Types`);
+    let amount = 1;
+    let amountRef = filteredData[index].types.length
+    if (amountRef === 1) {
+        TYPE_INFO_REF.innerHTML = getTypeOfPokemonTemplate(element, amount, 0)
+    } else {
+        for (let i = 0; i < 2; i++) {
+            amount = 2;
+            TYPE_INFO_REF.innerHTML += getTypeOfPokemonTemplate(element, amount, i)
+        }
+    }
 }
 
 // function createLocalStorageArray() {
@@ -60,9 +119,7 @@ async function renderCards() {
 //     localStorage.setItem("loadedPokemon", JSON.stringify(data))
 // }
 
-// function init() {
-//     renderCards();
-// }
+
 
 // async function loadStepByStep(startID, amount) {
 //     // let startID = 0;
