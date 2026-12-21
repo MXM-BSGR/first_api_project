@@ -7,13 +7,12 @@
     width: 100%;
     /* height: 30%; */
     /* background-color: var(--type-grass); */
-    background-image: linear-gradient(137deg,
-            var(--type-grass) 50%,
-            var(--type-poison) 50%);
+    border: 0.5rem solid #F5C518;
     border-radius: 1rem;
     padding: 1rem;
     gap: 1rem;
 }
+
 
 
 .SmallCardImage {
@@ -21,7 +20,7 @@
     /* height: 100%; */
     /* aspect-ratio: 1 / 0.6180339; */
     border-radius: 0.25rem;
-    outline: 1px solid rgb(255, 0, 234);
+    /* outline: 1px solid rgb(255, 0, 234); */
     background-color: rgba(224, 224, 224, 1);
 }
 

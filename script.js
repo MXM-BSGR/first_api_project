@@ -113,17 +113,52 @@ function addNewLoadedPokemonCards(offset) {
     offset = allPokemonsRefs.length;
 }
 
+// function renderTypeInfo(element, index) {
+//     const TYPE_INFO_REF = document.getElementById(`smallPokemonCard_${element.id}_Types`);
+//     let amount = 1;
+//     let amountRef = filteredData[index].types.length
+//     if (amountRef === 1) {
+//         TYPE_INFO_REF.innerHTML += getTypeOfPokemonTemplate(element, amount, 0)
+//     } else {
+//         for (let i = 0; i < 2; i++) {
+//             amount = 2;
+//             TYPE_INFO_REF.innerHTML += getTypeOfPokemonTemplate(element, amount, i)
+//             // renderCardBackground(element,amount, i);
+//             // element[`pokemonCard_${id}`]
+//             let currentCard = document.getElementById(`pokemonCard_${element.id}`);
+//             console.log(currentCard);
+//             currentCard.classList.add()
+//         }
+//     }
+// }
+
 function renderTypeInfo(element, index) {
     const TYPE_INFO_REF = document.getElementById(`smallPokemonCard_${element.id}_Types`);
-    let amount = 1;
-    let amountRef = filteredData[index].types.length
+    const currentCard = document.getElementById(`pokemonCard_${element.id}`);
+    const cardImage = currentCard.querySelector('.SmallCardImage');
+    const amountRef = filteredData[index].types.length;
+
     if (amountRef === 1) {
-        TYPE_INFO_REF.innerHTML += getTypeOfPokemonTemplate(element, amount, 0)
+        const type1 = element.types[0].type.name;
+        TYPE_INFO_REF.innerHTML += getTypeOfPokemonTemplate(element, 1, 0);
+
+        currentCard.style.backgroundColor = `var(--type-${type1})`;
+        cardImage.style.border = `0.35rem solid #F5C518`;
     } else {
+        const type1 = element.types[0].type.name;
+        const type2 = element.types[1].type.name;
+
         for (let i = 0; i < 2; i++) {
-            amount = 2;
-            TYPE_INFO_REF.innerHTML += getTypeOfPokemonTemplate(element, amount, i)
+            TYPE_INFO_REF.innerHTML += getTypeOfPokemonTemplate(element, 2, i);
         }
+
+        currentCard.style.backgroundImage = `linear-gradient(137deg, var(--type-${type1}) 45%, var(--type-${type2}) 55%)`;
+        cardImage.style.border = `0.35rem solid #F5C518`;
+        // cardImage.style.border = `0.35rem solid transparent`;
+        // cardImage.style.background = `
+        //     linear-gradient(#ffffff, #ffffff) padding-box,
+        //     linear-gradient(137deg, var(--type-${type2}) 45%, var(--type-${type1}) 55%) border-box
+        // `;
     }
 }
 
