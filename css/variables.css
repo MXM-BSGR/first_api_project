@@ -4,6 +4,9 @@
 
     :root {
         /* #region   COLORS  */
+        --header-footer-bg: #FFCB12;
+        --header-footer-font-color: #1F40AF;
+
         /* #region  TYPE COLORS   */
 
         /* Obere Reihe */

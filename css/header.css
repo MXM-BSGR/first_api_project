@@ -6,12 +6,12 @@ header {
     justify-content: center;
     align-items: center;
     height: 4rem;
-    background-color: #FFCB12;
+    background-color: var(--header-footer-bg);
     width: 100%;
 }
 
 h1 {
     font-family: 'Freckle Face';
     letter-spacing: 0.1rem;
-    color: #1F40AF;
+    color: var(--header-footer-font-color);
 }

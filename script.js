@@ -1,6 +1,5 @@
+const CARD_WRAPPER_REF = document.getElementById("idSmallCardWrapper");
 
-
-// 1. Beim Start einmalig aus dem localStorage laden (oder leeres Array)
 let allPokemonsRefs = JSON.parse(localStorage.getItem('allPokemonsRefs')) || [];
 let filteredData = JSON.parse(localStorage.getItem('loadedPokemonData')) || [];
 let offset = 0;
@@ -61,11 +60,8 @@ async function loadPokemon(offset, limit = 20) {
     const RESPONSE = await fetch(`https://pokeapi.co/api/v2/pokemon?offset=${offset}&limit=${limit}`);
     const REFS = await RESPONSE.json();
 
-    // 2. Neu geladene Pokémon ins bestehende Array pushen
-    // (Der Spread-Operator ... hängt alle Elemente einzeln an, statt ein Array im Array zu erzeugen)
     allPokemonsRefs.push(...REFS.results);
 
-    // 3. Das komplette, erweiterte Array wieder im localStorage speichern
     localStorage.setItem('allPokemonsRefs', JSON.stringify(allPokemonsRefs));
 
     return REFS.results;
@@ -88,11 +84,13 @@ async function getDataOfPokemon() {
 }
 
 function renderCards() {
-    const CARD_WRAPPER_REF = document.getElementById("idSmallCardWrapper");
+    // const CARD_WRAPPER_REF = document.getElementById("idSmallCardWrapper");
 
     filteredData.forEach((element, index) => {
         CARD_WRAPPER_REF.innerHTML += getSmallCardTemplate(element);
         renderTypeInfo(element, index);
+
+
         // console.log(element);
     });
     offset = allPokemonsRefs.length;
