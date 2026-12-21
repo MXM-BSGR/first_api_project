@@ -1,7 +1,7 @@
 
 
 // 1. Beim Start einmalig aus dem localStorage laden (oder leeres Array)
-let allPokemonsRefs = JSON.parse(localStorage.getItem('allPokemon')) || [];
+let allPokemonsRefs = JSON.parse(localStorage.getItem('allPokemonsRefs')) || [];
 let filteredData = JSON.parse(localStorage.getItem('loadedPokemonData')) || [];
 let offset = 0;
 
@@ -24,12 +24,12 @@ async function loadMore() {
     await loadPokemon(offset);
     await addNewLoadedPokemon(offset);
     addNewLoadedPokemonCards(offset)
-    // offset = allPokemonsRefs.length;
+    offset = allPokemonsRefs.length;
     // renderCards();
 }
 
 async function addNewLoadedPokemon(offset) {
-    for (let amountOfLoadedPokemon = offset - 1; amountOfLoadedPokemon < Object.keys(allPokemonsRefs).length; amountOfLoadedPokemon++) {
+    for (let amountOfLoadedPokemon = offset; amountOfLoadedPokemon < Object.keys(allPokemonsRefs).length; amountOfLoadedPokemon++) {
         const RESPONSE = await fetch(`https://pokeapi.co/api/v2/pokemon/${amountOfLoadedPokemon + 1}/`);
         // console.log(await data.json());
         DATA = await RESPONSE.json();
@@ -90,7 +90,7 @@ function renderCards() {
 function addNewLoadedPokemonCards(offset) {
     const CARD_WRAPPER_REF = document.getElementById("idSmallCardWrapper");
 
-    for (let amountOfLoadedPokemon = offset - 1; amountOfLoadedPokemon < Object.keys(filteredData).length; amountOfLoadedPokemon++) {
+    for (let amountOfLoadedPokemon = offset; amountOfLoadedPokemon < Object.keys(filteredData).length; amountOfLoadedPokemon++) {
         CARD_WRAPPER_REF.innerHTML += getSmallCardTemplate(filteredData[amountOfLoadedPokemon]);
         renderTypeInfo(filteredData[amountOfLoadedPokemon], amountOfLoadedPokemon);
         // console.log(element);
@@ -103,7 +103,7 @@ function renderTypeInfo(element, index) {
     let amount = 1;
     let amountRef = filteredData[index].types.length
     if (amountRef === 1) {
-        TYPE_INFO_REF.innerHTML = getTypeOfPokemonTemplate(element, amount, 0)
+        TYPE_INFO_REF.innerHTML += getTypeOfPokemonTemplate(element, amount, 0)
     } else {
         for (let i = 0; i < 2; i++) {
             amount = 2;
