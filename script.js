@@ -4,20 +4,37 @@
 let allPokemonsRefs = JSON.parse(localStorage.getItem('allPokemonsRefs')) || [];
 let filteredData = JSON.parse(localStorage.getItem('loadedPokemonData')) || [];
 let offset = 0;
+// bugtry = [];
+// localStorage.setItem('allPokemonsRefs', JSON.stringify(bugtry));
+
+// function test1() {
+//     // let output = JSON.parse(localStorage.getItem('allPokemonsRefs'));
+//     // if (!output || output.length === 0) {
+//     //     console.log("ls ist leer")
+//     // } else {
+//     //     console.log("es ist was im ls");
+
+//     // }
+// }
 
 function choosePath() {
-    if (allPokemonsRefs.length == 0) {
-        return offset;
+    let localStorageRef = JSON.parse(localStorage.getItem('allPokemonsRefs'));
+    if (allPokemonsRefs.length === 0 && !localStorageRef) {
+        return true;
     } else {
         offset = allPokemonsRefs.length;
-        return offset;
+        return false;
     }
 }
 
 async function init() {
-    await loadPokemon(choosePath());
-    await getDataOfPokemon();
-    renderCards();
+    if (choosePath()) {
+        await loadPokemon(0);
+        await getDataOfPokemon();
+        renderCards();
+    } else {
+        renderCards();
+    }
 }
 
 async function loadMore() {
