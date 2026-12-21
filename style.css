@@ -1,3 +1,26 @@
+.SearchBar {
+    background-color: var(--header-footer-bg);
+    color: var(--header-footer-font-color);
+    text-align: center;
+}
+
+.SearchBar::placeholder {
+    color: var(--header-footer-font-color);
+    transition: color 0.5s ease;
+}
+
+.SearchBar:focus::placeholder {
+    color: transparent;
+    transition: color 0.5s ease;
+}
+
+.show-placeholder-4-a-Second {
+    color: var(--header-footer-font-color);
+    transition: color 0.2s ease 1s;
+}
+
+
+
 .SmallCardWrapper {
     display: flex;
     flex-direction: column;

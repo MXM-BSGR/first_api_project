@@ -3,6 +3,7 @@ const CARD_WRAPPER_REF = document.getElementById("idSmallCardWrapper");
 let allPokemonsRefs = JSON.parse(localStorage.getItem('allPokemonsRefs')) || [];
 let filteredData = JSON.parse(localStorage.getItem('loadedPokemonData')) || [];
 let offset = 0;
+let isfiltered = false;
 // bugtry = [];
 // localStorage.setItem('allPokemonsRefs', JSON.stringify(bugtry));
 
@@ -100,6 +101,11 @@ function renderCards() {
 
 
     // getLengthOfDatabank(data);
+}
+
+function renderSearchedPokemonOnly(element, index) {
+    CARD_WRAPPER_REF.innerHTML += getSmallCardTemplate(element);
+    renderTypeInfo(element, index);
 }
 
 function addNewLoadedPokemonCards(offset) {
@@ -218,4 +224,46 @@ function renderTypeInfo(element, index) {
 // function selectTypeImage() {
 
 // }
+
+
+//#region SEARCH
+const SEARCH_BAR_REF = document.getElementById("idSearchBar");
+
+function searchPokemon() {
+    let input = SEARCH_BAR_REF.value.trim().toLowerCase();
+    // console.log(input);
+    // console.log(input.length);
+
+    if (input.length >= 3) {
+        console.log("im lookin for matches");
+        CARD_WRAPPER_REF.innerHTML = "";
+        filteredData.forEach((element, index) => {
+            if (element.name.toLowerCase().includes(input)) {
+                // console.log(filteredData[index].name);
+                renderSearchedPokemonOnly(element, index);
+                isfiltered = true;
+            };
+        });
+    } else if (isfiltered) {
+        CARD_WRAPPER_REF.innerHTML = "";
+        renderCards();
+        isfiltered = false;
+    }
+    // else {
+    //     CARD_WRAPPER_REF.innerHTML = "";
+    //     init();
+    //     // SEARCH_BAR_REF.placeholder = "type in at least 3 chars";
+    //     // SEARCH_BAR_REF.classList.add("show-placeholder-4-a-Second");
+    //     // document.getElementsByClassName("SearchBar:focus::placeholder").classList.remove
+    //     return
+    // }
+}
+
+//#endregion
+
+
+// #region SMALLCARDS
+
+
+//#endregion
 
