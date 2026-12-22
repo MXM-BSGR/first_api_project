@@ -1,17 +1,86 @@
+/* .SmallCard {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    border: 0.5rem solid #F5C518;
+    border-radius: 1rem;
+    padding: 1rem;
+    gap: 1rem;
+} */
+
+@property --angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes spinSilverBorder {
+    to {
+        --angle: 360deg;
+    }
+}
+
 .SmallCard {
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
     align-items: center;
 
     width: 100%;
-    /* height: 30%; */
-    /* background-color: var(--type-grass); */
     border: 0.5rem solid #F5C518;
     border-radius: 1rem;
     padding: 1rem;
     gap: 1rem;
 }
+
+.SmallCard::before {
+    content: "";
+    position: absolute;
+    inset: -0.5rem;
+    border-radius: 1rem;
+    padding: 0.5rem;
+    /* Exakte Dicke der Border */
+
+    background: conic-gradient(from var(--angle),
+            #7a7a7a 0deg,
+            #b5b5b5 40deg,
+            #ffffff 70deg,
+            #b5b5b5 100deg,
+            #6e6e6e 180deg,
+            #b5b5b5 220deg,
+            #ffffff 250deg,
+            #b5b5b5 280deg,
+            #7a7a7a 360deg);
+
+    /* Langschreibweise: schneidet die Mitte sauber aus */
+    -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+    -webkit-mask-clip: content-box, border-box;
+    -webkit-mask-composite: xor;
+
+    mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
+    mask-clip: content-box, border-box;
+    mask-composite: exclude;
+
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
+}
+
+.SmallCard:hover::before {
+    opacity: 1;
+    animation: spinSilverBorder 2s linear infinite;
+}
+
+
+.SmallCard:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 1rem white;
+}
+
+
 
 
 
