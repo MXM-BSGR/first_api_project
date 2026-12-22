@@ -25,13 +25,19 @@
 
 <body onload="init()">
     <!-- #region CARD SMALL -->
-    <header>
-        <img id="idHeaderLogo" src="" alt="">
-        <h1>Pokemon Database</h1>
+    <header id="idMainHeader" class="MainHeader">
+        <img id="idHeaderText" src="" alt="">
+        <h1>Pokemon<span id="idHeaderSpan"> <img id="idHeaderLogo" class="LogoHeader" src="./assets/icons/pokeball.svg"
+                    alt="pokeball"></span> Database</h1>
+        <section id="idSearchArea" class="SearchArea">
+            <button type="button">view all</button>
+            <input id="idSearchBar" class="SearchBar" type="text" placeholder="...search for Pokemon"
+                onkeyup="searchPokemon()">
+            <button type="button">search</button>
+        </section>
     </header>
     <main>
-        <input id="idSearchBar" class="SearchBar" type="text" placeholder="...search for Pokemon"
-            onkeyup="searchPokemon()">
+
         <section id="idSmallCardWrapper" class="SmallCardWrapper">
 
 

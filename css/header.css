@@ -3,15 +3,39 @@ header {
     top: 0;
     left: 0;
     display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
     justify-content: center;
     align-items: center;
-    height: 4rem;
+    height: 6rem;
     background-color: var(--header-footer-bg);
     width: 100%;
 }
 
 h1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
     font-family: 'Freckle Face';
     letter-spacing: 0.1rem;
     color: var(--header-footer-font-color);
+    font-size: 1.825rem;
+    gap: 0.25rem;
+}
+
+#idHeaderSpan {
+    display: flex;
+    align-items: center;
+    border-radius: 50%;
+    outline: 0.2rem solid black;
+}
+
+.LogoHeader {
+    width: 2rem;
+    height: 2rem;
+}
+
+
+.SearchArea {
+    border-top: 2px solid black;
 }
