@@ -4,7 +4,7 @@ const html = (strings, ...values) => String.raw({ raw: strings }, ...values);
 
 function getSmallCardTemplate(pokemon) {
     return html`
-            <div id='pokemonCard_${pokemon.id}' class="SmallCard">
+            <div id='pokemonCard_${pokemon.id}' class="SmallCard" onclick="getMoreDetails(${pokemon.id})">
             <img class="SmallCardImage" src="${pokemon.image}" alt="">
             <div id='pokemonCard_${pokemon.id}_DATA' class="SmallCardData">
                 <h3 id='smallPokemonCard_${pokemon.id}_Name' class="SmallCardName">#${pokemon.id} ${pokemon.name.toUpperCase()} </h3>

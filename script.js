@@ -2,6 +2,8 @@ const CARD_WRAPPER_REF = document.getElementById("idSmallCardWrapper");
 
 let allPokemonsRefs = JSON.parse(localStorage.getItem('allPokemonsRefs')) || [];
 let filteredData = JSON.parse(localStorage.getItem('loadedPokemonData')) || [];
+
+let loadedDetailedData = JSON.parse(localStorage.getItem('loadedDetailedData')) || [];
 let offset = 0;
 let isfiltered = false;
 // bugtry = [];
@@ -263,6 +265,32 @@ function searchPokemon() {
 
 
 // #region SMALLCARDS
+
+
+//#endregion
+
+
+//#region MORE INFO
+
+async function getMoreDetails(id) {
+
+    const RESPONSE = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}/`);
+    DATA = await RESPONSE.json();
+    console.log(DATA);
+    for (let i = 0; i < DATA.stats.length; i++) {
+
+        loadedDetailedData.push({
+
+            [Object.keys(DATA.stats[i].stat)[0]]: DATA.stats[i].stat.name
+        });
+    }
+    console.log(loadedDetailedData);
+    // filteredData.push([DATA.id, DATA.name, DATA.sprites.front_default, DATA.types, DATA.weight, DATA.height, DATA.order]);
+    // console.log(DATA.id, DATA.name, DATA.sprites.front_default, DATA.types, DATA.weight, DATA.height);
+
+    localStorage.setItem('loadedDetailedData', JSON.stringify(loadedDetailedData));
+
+}
 
 
 //#endregion
