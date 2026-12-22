@@ -28,7 +28,6 @@
     flex-direction: column;
     justify-content: flex-start;
     align-items: center;
-
     width: 100%;
     border: 0.5rem solid #F5C518;
     border-radius: 1rem;
@@ -42,8 +41,6 @@
     inset: -0.5rem;
     border-radius: 1rem;
     padding: 0.5rem;
-    /* Exakte Dicke der Border */
-
     background: conic-gradient(from var(--angle),
             #7a7a7a 0deg,
             #b5b5b5 40deg,
@@ -55,7 +52,6 @@
             #b5b5b5 280deg,
             #7a7a7a 360deg);
 
-    /* Langschreibweise: schneidet die Mitte sauber aus */
     -webkit-mask-image: linear-gradient(#000, #000), linear-gradient(#000, #000);
     -webkit-mask-clip: content-box, border-box;
     -webkit-mask-composite: xor;
